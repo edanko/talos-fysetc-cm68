@@ -1,0 +1,187 @@
+name: sbc-rockchip
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: friendlyelec-cm3588-nas
+  - stage: helios64
+  - stage: nanopi-r5s
+  - stage: nanopi-r4s
+  - stage: odroid-m1
+  - stage: orangepi-5
+  - stage: orangepi-5-max
+  - stage: orangepi-5-plus
+  - stage: orangepi-r1-plus-lts
+  - stage: radxa-zero-3e
+  - stage: rock64
+  - stage: rockpi-e
+  - stage: rockpro64
+  - stage: rockpi4
+  - stage: rockpi4c
+  - stage: rock3b
+  - stage: rock4cplus
+  - stage: rock4se
+  - stage: rock5a
+  - stage: rock5b
+  - stage: rock5b-plus
+  - stage: rock5t
+  - stage: soquartz-cm4
+  - stage: turingrk1
+  - stage: fysetc-cm68
+  - stage: profiles
+  - stage: u-boot-friendlyelec-cm3588-nas
+    platform: linux/arm64
+  - stage: u-boot-helios64
+    platform: linux/arm64
+  - stage: u-boot-nanopi-r5s
+    platform: linux/arm64
+  - stage: u-boot-nanopi-r4s
+    platform: linux/arm64
+  - stage: u-boot-odroid-m1
+    platform: linux/arm64
+  - stage: u-boot-orangepi-5
+    platform: linux/arm64
+  - stage: u-boot-orangepi-5-max
+    platform: linux/arm64
+  - stage: u-boot-orangepi-5-plus
+    platform: linux/arm64
+  - stage: u-boot-orangepi-r1-plus-lts
+    platform: linux/arm64
+  - stage: u-boot-radxa-zero-3
+    platform: linux/arm64
+  - stage: u-boot-rock64
+    platform: linux/arm64
+  - stage: u-boot-rockpi-e
+    platform: linux/arm64
+  - stage: u-boot-rockpro64
+    platform: linux/arm64
+  - stage: u-boot-rockpi4
+    platform: linux/arm64
+  - stage: u-boot-rockpi4c
+    platform: linux/arm64
+  - stage: u-boot-rock3b
+    platform: linux/arm64
+  - stage: u-boot-rock4cplus
+    platform: linux/arm64
+  - stage: u-boot-rock4se
+    platform: linux/arm64
+  - stage: u-boot-rock5a
+    platform: linux/arm64
+  - stage: u-boot-rock5b
+    platform: linux/arm64
+  - stage: u-boot-rock5b-plus
+    platform: linux/arm64
+  - stage: u-boot-rock5t
+    platform: linux/arm64
+  - stage: u-boot-soquartz-cm4
+    platform: linux/arm64
+  - stage: u-boot-turingrk1
+    platform: linux/arm64
+  - stage: u-boot-fysetc-cm68
+    platform: linux/arm64
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3588-friendlyelec-cm3588-nas.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3588-friendlyelec-cm3588-nas.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3399-kobol-helios64.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3399-kobol-helios64.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3568-odroid-m1.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3568-odroid-m1.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3568-nanopi-r5s.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3568-nanopi-r5s.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3399-nanopi-r4s.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3399-nanopi-r4s.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3588s-orangepi-5.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3588s-orangepi-5.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3588-orangepi-5-max.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3588-orangepi-5-max.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3588-orangepi-5-plus.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3588-orangepi-5-plus.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3328-orangepi-r1-plus-lts.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3328-orangepi-r1-plus-lts.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3566-radxa-zero-3e.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3566-radxa-zero-3e.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3328-rock64.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3328-rock64.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3328-rock-pi-e.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3328-rock-pi-e.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3399-rockpro64-v2.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3399-rockpro64-v2.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3399-rock-pi-4b.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3399-rock-pi-4b.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3399-rock-pi-4c.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3399-rock-pi-4c.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3399-rock-4c-plus.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3399-rock-4c-plus.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3568-rock-3b.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3568-rock-3b.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3399-rock-4se.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3399-rock-4se.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3588s-rock-5a.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3588s-rock-5a.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3588-rock-5b.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3588-rock-5b.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3588-rock-5b-plus.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3588-rock-5b-plus.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3588-rock-5t.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3588-rock-5t.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3566-soquartz-cm4.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3566-soquartz-cm4.dtb
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3588-turing-rk1.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3588-turing-rk1.dtb
+  # NOTE: fysetc-cm68 DTB is not yet in the official pkgs kernel image. Until
+  # rk3568-fysetc-cm68.dts lands upstream in siderolabs/pkgs, this feed will
+  # fail; the talos-fysetc-cm68 repo's hand-assembled image ships the DTB
+  # directly. Kept here so the overlay is complete once upstream carries it.
+  - image: "{{ .BUILD_ARG_PKGS_PREFIX }}/kernel:{{ .BUILD_ARG_PKGS }}"
+    platform: linux/arm64
+    from: /dtb/rockchip/rk3568-fysetc-cm68.dtb
+    to: /rootfs/artifacts/arm64/dtb/rockchip/rk3568-fysetc-cm68.dtb
+finalize:
+  - from: /rootfs
+    to: /

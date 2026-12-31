@@ -1,0 +1,44 @@
+# References:
+#   U-Boot:
+#     - https://u-boot.readthedocs.io/en/latest
+#
+# FYSETC CM68 (RK3568) uses mainline U-Boot generic-rk3568_defconfig with the
+# vendor rkbin DDR blob and TF-A BL31 (the Armbian-proven configuration for
+# this board: BOOTCONFIG="generic-rk3568_defconfig", BOOT_SOC="rk3568",
+# BOOT_SCENARIO="spl-blobs"). The generic defconfig boots via EFI/bootflow,
+# which is what the Talos GRUB/systemd-boot ESP expects.
+name: u-boot-fysetc-cm68
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+  - stage: arm-trusted-firmware-rk3568
+  - stage: rkbin-rk3568
+steps:
+  - sources:
+      - url: https://github.com/u-boot/u-boot/archive/refs/tags/v{{ .uboot_version }}.tar.gz
+        destination: u-boot.tar.gz
+        sha256: "{{ .uboot_sha256 }}"
+        sha512: "{{ .uboot_sha512 }}"
+    env:
+      SOURCE_DATE_EPOCH: {{ .BUILD_ARG_SOURCE_DATE_EPOCH }}
+    prepare:
+      # fysetc-cm68: generic RK3568 (Armbian-proven for this board)
+      - |
+        tar xf u-boot.tar.gz --strip-components=1
+      - |
+        make generic-rk3568_defconfig
+        # Host tools: image signing needs the OpenSSL ENGINE API (removed in the toolchain's OpenSSL),
+        # and mkeficapsule needs gnutls with PKCS#11 support; neither is used for the Rockchip boot images.
+        ./scripts/config --disable TOOLS_LIBCRYPTO --disable TOOLS_KWBIMAGE --disable TOOLS_MKEFICAPSULE
+        make olddefconfig
+    build:
+      - |
+        make -j 4 HOSTLDLIBS_mkimage="-lssl -lcrypto" BL31=/libs/arm-trusted-firmware/rk3568/bl31.elf ROCKCHIP_TPL=/libs/rkbin/rk3568_ddr_1560MHz_v1.23.bin
+    install:
+      - |
+        mkdir -p /rootfs/artifacts/arm64/u-boot/fysetc-cm68
+        cp u-boot-rockchip.bin /rootfs/artifacts/arm64/u-boot/fysetc-cm68
+finalize:
+  - from: /rootfs
+    to: /rootfs

@@ -1,0 +1,33 @@
+name: nanopi-r4s
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+steps:
+  - env:
+      GOPATH: /tmp/go
+    network: default
+    cachePaths:
+      - /.cache/go-build
+      - /tmp/go/pkg
+    prepare:
+      - |
+        cd /pkg/src
+        go mod download
+  - env:
+      GOPATH: /tmp/go
+    cachePaths:
+      - /.cache/go-build
+      - /tmp/go/pkg
+    build:
+      - |
+        cd /pkg/src
+        CGO_ENABLED=0 go build -o ./nanopi-r4s .
+    install:
+      - |
+        mkdir -p /rootfs/installers/
+
+        cp /pkg/src/nanopi-r4s /rootfs/installers/nanopi-r4s
+finalize:
+  - from: /rootfs
+    to: /rootfs

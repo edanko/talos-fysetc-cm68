@@ -1,0 +1,16 @@
+version: v1alpha1
+metadata:
+  name: rk3568-gpu
+  version: "0.4.0"
+  author: Talos CM68 project
+  description: |
+    Talos system extension for the FYSETC CM68 Host BOX (RK3568):
+    Mali-G52 GPU (panfrost), Rockchip CAN-FD (CAN x2),
+    AP6256 WiFi/BT (brcmfmac/bluetooth),
+    Goodix GT911 touch, RK809 analog audio, ADC keys.
+
+    Kernel modules and firmware are built/shipped from the same kernel
+    tree as the image (Linux 7.3.10-talos), so module CRCs match.
+  compatibility:
+    talos:
+      version: ">= v1.15.0"

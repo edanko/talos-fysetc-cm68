@@ -1,0 +1,38 @@
+# References:
+#   U-Boot:
+#     - https://u-boot.readthedocs.io/en/latest
+name: u-boot-helios64
+variant: scratch
+shell: /bin/bash
+dependencies:
+  - stage: base
+  - stage: arm-trusted-firmware-rk3399
+steps:
+  - sources:
+      - url: https://github.com/u-boot/u-boot/archive/refs/tags/v2022.07.tar.gz
+        destination: u-boot.tar.gz
+        sha256: "1730dea306c016348efe641d812d4974745be3910af4769aecef740de549c81b"
+        sha512: "ad989e5bcee09976b193bb667bddb2b9f2664eeb40e15d915c9cc663622b43e83334fcf648f0ce1591aef7b9884d1b75a827cdaab4671463faf3a5788021b449"
+    env:
+      SOURCE_DATE_EPOCH: {{ .BUILD_ARG_SOURCE_DATE_EPOCH }}
+    prepare:
+      # helios64-rk3399
+      - |
+        tar xf u-boot.tar.gz --strip-components=1
+
+        patch -p1 < /pkg/patches/add-helios64.patch
+      - |
+        make helios64-rk3399_defconfig
+        # Host tools: image signing needs the OpenSSL ENGINE API (removed in the toolchain's OpenSSL), not used for the boot image.
+        # (u-boot 2022.07 has no scripts/config and nothing selects TOOLS_LIBCRYPTO.)
+        sed -i "s/CONFIG_TOOLS_LIBCRYPTO=y/# CONFIG_TOOLS_LIBCRYPTO is not set/" .config
+    build:
+      - |
+        make -j 4 HOSTLDLIBS_mkimage="-lssl -lcrypto" BL31=/libs/arm-trusted-firmware/rk3399/bl31.elf
+    install:
+      - |
+        mkdir -p /rootfs/artifacts/arm64/u-boot/helios64
+        cp u-boot-rockchip.bin /rootfs/artifacts/arm64/u-boot/helios64
+finalize:
+  - from: /rootfs
+    to: /rootfs

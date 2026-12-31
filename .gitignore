@@ -1,0 +1,12 @@
+# Build outputs and local work trees
+/work/
+/dist/
+/extension/*/rootfs/
+
+# Local debris
+*.log
+*.rej
+*.orig
+*.patch.rej
+*~
+.DS_Store

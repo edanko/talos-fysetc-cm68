@@ -1,0 +1,53 @@
+name: profiles
+variant: scratch
+finalize:
+  - from: /pkg/friendlyelec-cm3588-nas
+    to: /rootfs/profiles
+  - from: /pkg/helios64
+    to: /rootfs/profiles
+  - from: /pkg/nanopi-r5s
+    to: /rootfs/profiles
+  - from: /pkg/nanopi-r4s
+    to: /rootfs/profiles
+  - from: /pkg/odroid-m1
+    to: /rootfs/profiles
+  - from: /pkg/orangepi-5
+    to: /rootfs/profiles
+  - from: /pkg/orangepi-5-max
+    to: /rootfs/profiles
+  - from: /pkg/orangepi-5-plus
+    to: /rootfs/profiles
+  - from: /pkg/orangepi-r1-plus-lts
+    to: /rootfs/profiles
+  - from: /pkg/radxa-zero-3e
+    to: /rootfs/profiles
+  - from: /pkg/rock64
+    to: /rootfs/profiles
+  - from: /pkg/rockpi-e
+    to: /rootfs/profiles
+  - from: /pkg/rockpro64
+    to: /rootfs/profiles
+  - from: /pkg/rockpi4
+    to: /rootfs/profiles
+  - from: /pkg/rockpi4c
+    to: /rootfs/profiles
+  - from: /pkg/rock3b
+    to: /rootfs/profiles
+  - from: /pkg/rock4cplus
+    to: /rootfs/profiles
+  - from: /pkg/rock4se
+    to: /rootfs/profiles
+  - from: /pkg/rock5a
+    to: /rootfs/profiles
+  - from: /pkg/rock5b
+    to: /rootfs/profiles
+  - from: /pkg/rock5b-plus
+    to: /rootfs/profiles
+  - from: /pkg/rock5t
+    to: /rootfs/profiles
+  - from: /pkg/soquartz-cm4
+    to: /rootfs/profiles
+  - from: /pkg/turingrk1
+    to: /rootfs/profiles
+  - from: /pkg/fysetc-cm68
+    to: /rootfs/profiles
